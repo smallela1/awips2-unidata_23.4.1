@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <!--
+        This_software_was_developed_and_/_or_modified_by_Raytheon_Company,
+        pursuant_to_Contract_DG133W-05-CQ-1067_with_the_US_Government.
+
+        U.S._EXPORT_CONTROLLED_TECHNICAL_DATA
+        This_software_product_contains_export-restricted_data_whose
+        export/transfer/disclosure_is_restricted_by_U.S._law._Dissemination
+        to_non-U.S._persons_whether_in_the_United_States_or_abroad_requires
+        an_export_license_or_other_authorization.
+
+        Contractor_Name:________Raytheon_Company
+        Contractor_Address:_____6825_Pine_Street,_Suite_340
+        ________________________Mail_Stop_B8
+        ________________________Omaha,_NE_68106
+        ________________________402.291.0100
+
+        See_the_AWIPS_II_Master_Rights_File_("Master_Rights_File.pdf")_for
+        further_licensing_information.
+    -->
+    <!-- TOWRdocs Header
+         AMSR2 Pointset plugin product descriptions.
+    -->
+    <!-- TOWRdocs Description
+         Provides descriptions for AMSR2 products handled by the pointset plugin. 
+
+         The data name, time_coverage_start, dateFormat, and instrument_name refer to
+         expected fields from each of the instrument netCDF files.
+
+         parameterValue must match a parameter defined in the ../../parameter/definition/ files. 
+         "EA" refers to entire atmosphere.
+
+         The following products are currently described by this file:
+
+         GCOM-W1 AMSR2 36.5GHz Horizontal/Vertical -A
+         GCOM-W1 AMSR2 89.0GHz Horizontal/Vertical -B
+         GCOM-W1 AMSR2 Surface Wind Speed (WSPD)
+         GCOM-W1 AMSR2 Cloud Liquid Water (CLW)
+         GCOM-W1 AMSR2 TPW 
+         GCOM-W1 AMSR2 Sea Surface Temp (SST)
+         GCOM-W1 AMSR2 rain rates (Rain_Rate)
+
+         The formattedRefTime for AMSR2 and GMI/ATMS are different.
+         AMSR2: yyyy-MM-dd'T'HH:mm:ss.S'Z'
+         GMI, ATMS: yyyy-MM-dd'T'HH:mm:ss'Z'
+
+         Corresponding parameter abbreviations listed for each variable are located
+         under ../../parameter/definition/amsr2_microwave_parameters.xml.
+         That file contains param defs for AMSR2, ATMS, and GMI fields.
+         Restart edex for the changes in this file to go into affect.
+
+
+         Restart edex for the changes in this file to go into affect.
+    
+   -->
+    <!-- TOWRdocs Status
+         Update this file as needed when adding AMSR2 products for ingest using the pointset plugin.  
+	 Updated to replace RR with Rain_Rain; avoids conflict with RR derived param radar reflectivity
+         1/6/2020 Commented out TPW, Rain Rate, SST, CLW, WSPD_QC for performance testing
+         3/2/2020 Commented out 12 MW Channels not used for current OTE evaluations. Kept 89AH, 89AV, 36H, 36V
+         9/5/2023 Changes NASA_Team_2_Ice_Concentration parameter abbrev from ICEC to SeaIce per Carl Dierking/Alaska Region
+         9/5/2023 Changes NASA_Team_2_Multiyear_Ice parameter abbrev from MYICE to Multiyear Ice per Carl Dierking/Alaska Region
+         9/14/2023 Added Snow_Depth for Alaska Region
+    -->
+    <!-- TOWRdocs POC
+         Lee Byerle  9/14/2023
+    -->
+
+<pointSetProductDescriptions>
+  <default>
+    <matches>
+      <match pattern="AMSR2">
+        <attribute name="instrument_name"/>
+      </match>
+    </matches>
+
+    <dataTime>
+      <formattedRefTime dateFormat="yyyy-MM-dd'T'HH:mm:ss.S'Z'">
+        <attribute name="time_coverage_start" />
+      </formattedRefTime>
+    </dataTime>
+
+    <datasetId>
+      <attribute name="instrument_name" />
+    </datasetId>
+
+    <triangulation type="grid" />
+
+    <level>
+      <masterLevel>
+        <value value="EA" />
+      </masterLevel>
+      <levelOneValue>
+        <value value="0.0" />
+      </levelOneValue>
+    </level>
+  </default>
+
+<!-- L. Byerle added 8/2/2019 for testing -->
+<!--  <description>
+    <data>
+      <variable name="WSPD_QC" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="WSPD_QC" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="WSPD" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="WS" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+  <description>
+    <data>
+      <variable name="WSPD" />
+      <discreteMask name="WSPD_QC" value="0" keep="true">
+      <fillFloat>NaN</fillFloat>
+      </discreteMask>
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="WS" />
+      </abbreviation>
+    </parameter>
+  </description>
+<!-- L. Byerle added 8/2/2019 above for testing -->
+
+<!-- L. Byerle commented all BT channels except 89-AH, 89-AV, 36H and 36V -->
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_10_GHzH" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT10.7H" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_10_GHzV" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT10.7V" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_18_GHzH" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT18.7H" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_18_GHzV" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT18.7V" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_23_GHzH" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT23.8H" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_23_GHzV" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT23.8V" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+  <description>
+    <data>
+      <variable name="Brightness_Temperature_36_GHzH" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT36.5H" />
+      </abbreviation>
+    </parameter>
+  </description>
+
+  <description>
+    <data>
+      <variable name="Brightness_Temperature_36_GHzV" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT36.5V" />
+      </abbreviation>
+    </parameter>
+  </description>
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_6_GHzH" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT6.9H" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_6_GHzV" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT6.9V" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_7_GHzH" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT7.3H" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_7_GHzV" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT7.3V" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+  <description>
+    <data>
+      <variable name="Brightness_Temperature_89_GHz_AH" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT89.0AH" />
+      </abbreviation>
+    </parameter>
+  </description>
+
+  <description>
+    <data>
+      <variable name="Brightness_Temperature_89_GHz_AV" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT89.0AV" />
+      </abbreviation>
+    </parameter>
+  </description>
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_89_GHz_BH" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT89.0BH" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Brightness_Temperature_89_GHz_BV" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="BT89.0BV" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!-- Added 23 Sep 2016 -->
+
+<!--  <description>
+    <data>
+      <variable name="CLW" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="CLW" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="SST" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="SST" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="Rain_Rate" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="Rain_Rate" /> 
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+<!--  <description>
+    <data>
+      <variable name="TPW" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="TPW" />
+      </abbreviation>
+    </parameter>
+  </description> -->
+
+  <!-- AMSR2-PRECIP_v2r1_GW1 files -->
+  <description>
+    <data>
+      <variable name="ProbabilityOfPrecip" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="ProbTP" />
+      </abbreviation>
+    </parameter>
+  </description>
+
+  <description>
+    <data>
+      <variable name="convectPrecipitation" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="CP" />
+      </abbreviation>
+    </parameter>
+  </description>
+
+  <!-- AMSR2-SEAICE-NH_v2ro files -->
+  <description>
+    <data>
+      <variable name="NASA_Team_2_Ice_Concentration" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="SeaIce" />
+        <!--<value value="ICEC" /> -->
+      </abbreviation>
+    </parameter>
+  </description>
+
+  <description>
+    <data>
+      <variable name="NASA_Team_2_Multiyear_Ice" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="Multiyear Ice" />
+        <!--<value value="MYICE" /> -->
+      </abbreviation>
+    </parameter>
+  </description>
+
+  <description>
+    <data>
+      <variable name="Range_of_Ice_Concentration" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="ICECR" />
+      </abbreviation>
+    </parameter>
+  </description>
+
+  <description>
+    <data>
+      <variable name="Snow_Depth" />
+    </data>
+    <parameter>
+      <abbreviation>
+        <value value="Snow_Depth" />
+      </abbreviation>
+    </parameter>
+  </description> 
+
+</pointSetProductDescriptions>

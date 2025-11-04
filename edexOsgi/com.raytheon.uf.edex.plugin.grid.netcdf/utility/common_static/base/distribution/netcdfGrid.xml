@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+    This_software_was_developed_and_/_or_modified_by_Raytheon_Company,
+    pursuant_to_Contract_DG133W-05-CQ-1067_with_the_US_Government.
+
+    U.S._EXPORT_CONTROLLED_TECHNICAL_DATA
+    This_software_product_contains_export-restricted_data_whose
+    export/transfer/disclosure_is_restricted_by_U.S._law._Dissemination
+    to_non-U.S._persons_whether_in_the_United_States_or_abroad_requires
+    an_export_license_or_other_authorization.
+
+    Contractor_Name:________Raytheon_Company
+    Contractor_Address:_____6825_Pine_Street,_Suite_340
+    ________________________Mail_Stop_B8
+    ________________________Omaha,_NE_68106
+    ________________________402.291.0100
+
+    See_the_AWIPS_II_Master_Rights_File_("Master_Rights_File.pdf")_for
+    further_licensing_information.
+-->
+   <!-- TOWRdocs Header
+        netcdfGrid plugin distribution file, currently for GPM IMERG products.
+    -->
+    <!-- TOWRdocs Description
+         Adds patterns for global blended hydro and global multi-sat GOES composites.
+    -->
+    <!-- TOWRdocs Status
+         Modification to the base distribution file of the same name to handle
+         blended hydro products and global GOES composite imagery
+         10/3/2019 Adds header search for blended hydro
+         4/8/20 Adds pattern for global composite GOES Imagery
+         5/8/20 Adds pattern for global composite GOES Imagery over SBN (headers TICF*)
+         5/23/20 Remove TICF07/SWIR for multi-sat comp
+         3/18/22 Add LightningCast
+         1/15/23 Add VIIRS Flood Maps
+         4/14/24 Add ABI Flood Maps
+         11/14/2024 add ALPW TICY70
+         3/29/2025 fixed ALPW regex
+    -->
+    <!-- TOWRdocs POC
+	 Lee Byerle 3/29/2025
+    -->
+<requestPatterns xmlns:ns2="group">
+    <!-- NOS (three below are in 16.4.1 baseline -->
+    <regex>^sst_geo-polar-blended.*</regex>
+    <regex>^ncom_relo.*</regex>
+    <regex>^NARR_[0-9]{8}_.*</regex>
+    <!-- Blended hydro TPW, Rain Rate, PCT for PDA product names -->
+    <regex>^BHP-TPW_v\d\dr\d_blend.*</regex>
+    <regex>^BHP-RR_v\d\dr\d_blend.*</regex>
+    <regex>^BHP-PCT_v\d\dr\d_blend.*</regex>
+<!--WMO Headers for blended products:
+    TITX38 KNES - BHP-TPW
+    TICX70 KNES - BHP-PCT (Percent normal TPW)
+    TITX39 KNES - BHP-RR (Rain Rate)     
+     Use the following pattern for Blended Hydro:
+-->
+    <regex>^TI[CT]X.*</regex>
+<!--GOES Multisat imagery SBN (1 line below)  or PDA (2 lines below) -->
+    <regex>^TICF(02|08|14).*</regex>
+    <regex>^GLOBCOMP(WV|SIR|LIR|VIS)_nc.*</regex>
+    <regex>LightningCast</regex>
+    <regex>^UWSSEC_AWIPS_L2-GRIDTURBF.*</regex>
+    <regex>^VIIRS-Flood-NWS.*</regex>
+    <regex>^ABI-Flood-[HD]COM-.*</regex>
+    <regex>^TICY70.*</regex>
+</requestPatterns>
